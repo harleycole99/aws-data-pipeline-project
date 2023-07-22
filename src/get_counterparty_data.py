@@ -4,8 +4,8 @@ from dotenv import load_dotenv
 from pprint import pprint
 
 
-
 load_dotenv()
+
 
 def get_counterparty_data():
     """A function to extract counterparty data from the totesys database.
@@ -48,26 +48,26 @@ def get_counterparty_data():
     db = os.getenv("PGDATABASE")
     password = os.getenv("PGPASSWORD")
 
-    conn = pg8000.native.Connection(user, host=host, database=db, port=5432, password=password)
-    
+    conn = pg8000.native.Connection(
+        user, host=host, database=db, port=5432, password=password)
+
     query = '''SELECT * FROM counterparty;'''
 
     rows = conn.run(query)
 
     columns = conn.columns
     column_titles = [c['name'] for c in columns]
-    
+
     counterparty_data = []
 
-    for element in rows: 
+    for element in rows:
         counterparty_row = {}
         i = 0
         for name in column_titles:
             counterparty_row[name] = element[i]
             i += 1
-                
+
         counterparty_data.append(counterparty_row)
 
-    conn.close()    
+    conn.close()
     return {'data': counterparty_data}
-    
