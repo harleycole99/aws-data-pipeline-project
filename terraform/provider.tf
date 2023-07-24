@@ -6,11 +6,11 @@ terraform {
     }
   }
 
-  backend "s3" {
-    bucket = "bucket-of-keys20230714102552775100000001"
-    key    = "terraform.tfstate"
-    region = "eu-west-2"
-  }
+#   backend "s3" {
+#     bucket = "bucket-of-keys20230714102552775100000001"
+#     key    = "terraform.tfstate"
+#     region = "eu-west-2"
+#   }
 }
 
 
