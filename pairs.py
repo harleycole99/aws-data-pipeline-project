@@ -10,3 +10,7 @@ def pair_names(names):
 names = ["Harry", "Holly", "Harley", "Amreet", "Valentine", "David"]
 pairs = pair_names(names)
 print(pairs)
+
+digits = [str(random.randint(0, 9)) for _ in range(16)]
+random_number = ''.join(digits)
+print(random_number)
