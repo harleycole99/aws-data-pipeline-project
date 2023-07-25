@@ -14,3 +14,8 @@ resource "aws_lambda_function" "ingestion_lambda" {
 }
 
 # aws logs describe-log-streams --log-group-name /aws/tote-s3-ingestion-lambda 
+
+# this is the arn for the log-group from the lambda triggered from aws website
+# arn:aws:logs:eu-west-2:027026634773:log-group:/aws/tote-s3-ingestion-lambda:*
+# this is the arn for the log group made via terraform
+# arn:aws:logs:eu-west-2:027026634773:log-group:/aws/lambda/tote-s3-ingestion-lambda:*
