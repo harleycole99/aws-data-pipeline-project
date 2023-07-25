@@ -46,3 +46,4 @@ urllib3==1.26.14
 Werkzeug==2.3.6
 xmltodict==0.13.0
 pg8000==1.29.8
+python-dotenv==1.0.0
