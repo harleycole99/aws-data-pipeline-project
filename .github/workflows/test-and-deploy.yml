@@ -1,42 +1,41 @@
 name: Test and Deploy
-              
+
 on:
   push:
     branches:
       - main
-  
+
 jobs:
-  
-#   run-checks:
-#     runs-on: ubuntu-latest
-#     steps:
-#       - name: Checkout Repo
-#         uses: actions/checkout@v3
+  #   run-checks:
+  #     runs-on: ubuntu-latest
+  #     steps:
+  #       - name: Checkout Repo
+  #         uses: actions/checkout@v3
 
-#       - name: Install Make
-#         run: sudo apt-get install make -y
+  #       - name: Install Make
+  #         run: sudo apt-get install make -y
 
-#       - name: Setup Python 3.10
-#         uses: actions/setup-python@v4
-#         with:
-#           python-version: '3.10'
+  #       - name: Setup Python 3.10
+  #         uses: actions/setup-python@v4
+  #         with:
+  #           python-version: '3.10'
 
-#       - name: Create env
-#         run: make create-environment
+  #       - name: Create env
+  #         run: make create-environment
 
-#       - name: Install Requirements
-#         run: make requirements
+  #       - name: Install Requirements
+  #         run: make requirements
 
-      # - name: Run Security Checks
-      #   run: make security-test
+  # - name: Run Security Checks
+  #   run: make security-test
 
-      # - name: Run Static Code Check
-      #   run: make run-flake
+  # - name: Run Static Code Check
+  #   run: make run-flake
 
-      # - name: Run Coverage Checks
-      #   run: make check-coverage
+  # - name: Run Coverage Checks
+  #   run: make check-coverage
 
-  # run-unit-tests: 
+  # run-unit-tests:
   #   runs-on: ubuntu-latest
   #   needs: run-checks
   #   steps:
@@ -52,11 +51,11 @@ jobs:
   #       run: make create-environment
 
   #     - name: Install Requirements
-  #       run: make requirements 
-        
+  #       run: make requirements
+
   #     - name: Run Unit Tests
   #       run: make unit-test
-  
+
   deploy:
     runs-on: ubuntu-latest
     # needs: run-unit-tests
@@ -89,4 +88,3 @@ jobs:
       - name: Terraform Destroy
         working-directory: terraform
         run: terraform destroy -auto-approve
-
