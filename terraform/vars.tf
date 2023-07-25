@@ -2,15 +2,15 @@ variable "unique_number" {
   type    = string
   default = "1158020804995033"
 }
-variable "ingestion_lambda" {
+variable "lambda1_name" {
   type    = string
   default = "tote-s3-ingestion-lambda"
 }
-variable "processed_lambda" {
+variable "lambda2_name" {
   type    = string
   default = "s3-ingestion-s3-processed-lambda"
 }
-variable "warehouse_lambda" {
+variable "lambda3_name" {
   type    = string
   default = "s3-warehouse-lambda"
 }
