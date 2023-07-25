@@ -4,7 +4,7 @@ variable "unique_number" {
 }
 variable "lambda1_name" {
   type    = string
-  default = "tote-s3-ingestion-zone-lambda"
+  default = "tote-s3-ingestion-lambda"
 }
 variable "lambda2_name" {
   type    = string
