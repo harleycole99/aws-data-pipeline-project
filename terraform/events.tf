@@ -19,8 +19,3 @@ resource "aws_lambda_permission" "allow_scheduler" {
 }
 
 
-resource "aws_lambda_target" "ingestion_lambda_target" {
-  rule      = aws_cloudwatch_event_rule.ingestion_event_rule.name
-  target_id = "IngestionLambdaTarget"
-  arn       = aws_lambda_function.ingestion_lambda.arn
-}
