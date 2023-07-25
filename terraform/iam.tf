@@ -54,10 +54,6 @@ resource "aws_iam_role_policy_attachment" "ingestion_lambda_s3_policy_attachment
   policy_arn = aws_iam_policy.s3_ingestion_policy.arn
 }
 
-# Ingestion log group
-resource "aws_cloudwatch_log_group" "ingestion_log_group" {
-  name = "/aws/${var.ingestion_lambda}"
-}
 # Ingestion cloudwatch document
 data "aws_iam_policy_document" "cw_ingestion_document"{
   statement {
