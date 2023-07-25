@@ -1,7 +1,7 @@
 
 data "archive_file" "lambda" {
   type        = "zip"
-  source_file = "${path.module}/../src/fake_lambda/demo.py"
+  source_file = "src/fake_lambda/demo.py"
   output_path = "src/fake_lambda/demo.zip"
 }
 resource "aws_lambda_function" "ingestion_lambda" {
