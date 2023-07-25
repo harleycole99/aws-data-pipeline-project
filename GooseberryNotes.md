@@ -5,4 +5,11 @@
 3. On GitHub, under Actions, selected test-and-deploy file
 4. NOTE We need to set up secrets on GitHub/settings/secrets-and-variables
 
-
+1. Create two S3 buckets, one for the data and one for the code.
+2. Create a deployment package for the code and copy it to the code bucket.
+Create an IAM policy that allows read access to S3 - this will need to allow the Lambda to read the code from the code bucket as well as read the data from the data bucket.
+Create an IAM policy that allows write access to Cloudwatch Logs and also allows Lambda to create its own log files.
+Create an IAM role for Lambda with the two policies attached.
+Create the function, using the code in the code bucket and the IAM role.
+Create a resource based permission to allow the S3 bucket to invoke the Lambda function
+Finally, add the event notification to the S3 data bucket to invoke the function when an object is put in the bucket.
