@@ -11,6 +11,6 @@ resource "aws_lambda_function" "ingestion_lambda" {
 
 data "archive_file" "lambda" {
   type        = "zip"
-  source_file = "fake_lambda.demo.py"
-  output_path = "fake_lambda.demo.zip"
+  source_file = "./terraform/fake_lambda.demo.py"
+  output_path = "./terraform/fake_lambda.demo.zip"
 }
