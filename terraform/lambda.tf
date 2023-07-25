@@ -3,7 +3,8 @@ resource "aws_lambda_function" "ingestion_lambda" {
 #   need to fill in with lambda
     role = aws_iam_role.ingestion_lambda_role.arn
     handler       = "demo.handler"
-    filename      = "demo.zip"
+    runtime       = "python3.8"
+    filename      = data.archive_file.lambda.output_path
 
 }
 
