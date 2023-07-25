@@ -3,7 +3,7 @@ name: Test and Deploy
 on:
   push:
     branches:
-      - iams
+      - main
 
 jobs:
   #   run-checks:
