@@ -5,6 +5,8 @@
 3. On GitHub, under Actions, selected test-and-deploy file
 4. NOTE We need to set up secrets on GitHub/settings/secrets-and-variables
 
+## Iam lambda and s3 set-up
+
 1. Create two S3 buckets, one for the data and one for the code.
 2. Create a deployment package for the code and copy it to the code bucket.
 3. Create an IAM policy that allows read access to S3 - this will need to allow the Lambda to read the code from the code bucket as well as read the data from the data bucket.
