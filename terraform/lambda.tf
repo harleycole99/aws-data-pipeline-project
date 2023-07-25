@@ -1,3 +1,9 @@
+
+data "archive_file" "lambda" {
+  type        = "zip"
+  source_file = "src.fake_lambda.demo.py"
+  output_path = "src.fake_lambda.demo.zip"
+}
 resource "aws_lambda_function" "ingestion_lambda" {
     function_name = "ingestion-lambda"
 #   need to fill in with lambda
@@ -8,9 +14,3 @@ resource "aws_lambda_function" "ingestion_lambda" {
 
 }
 
-
-data "archive_file" "lambda" {
-  type        = "zip"
-  source_file = "./terraform/fake_lambda.demo.py"
-  output_path = "./terraform/fake_lambda.demo.zip"
-}
