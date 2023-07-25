@@ -13,3 +13,4 @@ resource "aws_lambda_function" "ingestion_lambda" {
 
 }
 
+# aws logs describe-log-streams --log-group-name /aws/tote-s3-ingestion-lambda 
