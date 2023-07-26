@@ -4,7 +4,6 @@ from dotenv import load_dotenv
 from pprint import pprint
 
 
-
 load_dotenv()
 
 
@@ -17,8 +16,8 @@ def get_department_data():
     Returns: a dict with key of data containing list of department row dicts
 
     Example_return:    
-    
-    
+
+
     """
 
     user = os.getenv("PGUSER")
@@ -26,25 +25,32 @@ def get_department_data():
     db = os.getenv("PGDATABASE")
     password = os.getenv("PGPASSWORD")
 
-    conn = pg8000.native.Connection(user, host=host, database=db, port=5432, password=password)
-    
+    conn = pg8000.native.Connection(
+        user, host=host, database=db, port=5432, password=password)
+
     query = '''SELECT * FROM department;'''
 
     rows = conn.run(query)
 
     columns = conn.columns
     column_titles = [c['name'] for c in columns]
-    
+
     department_data = []
 
-    for element in rows: 
+    for element in rows:
         department_row = {}
         i = 0
         for name in column_titles:
             department_row[name] = element[i]
             i += 1
-                
+
         department_data.append(department_row)
 
-    conn.close()    
+    for element in department_data:
+        time1 = element['created_at']
+        element['created_at'] = time1.strftime("%d/%m/%Y, %X:%f")
+        time2 = element['last_updated']
+        element['last_updated'] = time2.strftime("%d/%m/%Y, %X:%f")
+
+    conn.close()
     return {'data': department_data}
