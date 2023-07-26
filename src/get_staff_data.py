@@ -30,6 +30,14 @@ def get_staff_data():
     print(list_of_staff_dictionaries)
 
     conn.close()
+
+    for staff in list_of_staff_dictionaries:
+        time1 = staff["created_at"]
+        time2 = staff["last_updated"]
+        new_date1 = time1.strftime("%d/%m/%Y, %X:%f")
+        new_date2 = time2.strftime("%d/%m/%Y, %X:%f")
+        staff["created_at"] = new_date1
+        staff["last_updated"] = new_date2
+
     return {'data': list_of_staff_dictionaries}
 
-get_staff_data()
