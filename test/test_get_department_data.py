@@ -22,3 +22,14 @@ def test_data_key_should_contain_list_of_valid_dict_rows():
         assert 'manager' in row
         assert 'created_at' in row
         assert 'last_updated' in row
+
+def test_data_for_correct_type():
+    result = get_department_data()['data']
+    for row in result:
+        assert type(row['department_id']) is int 
+        assert type(row['department_name']) is str
+        assert type(row['location']) is str
+        assert type(row['manager']) is str
+        assert type(row['created_at']) is datetime.datetime
+        assert type(row['last_updated']) is datetime.datetime
+               
