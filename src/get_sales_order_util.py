@@ -2,6 +2,7 @@ import pg8000.native
 import os
 import json
 from dotenv import load_dotenv
+from pprint import pprint
 
 def get_sales_order_util():
     load_dotenv()
@@ -15,9 +16,9 @@ def get_sales_order_util():
     query = '''SELECT * FROM sales_order ORDER BY sales_order_id;'''
 
     rows = conn.run(query)
-    print(rows)
     columns = conn.columns
     column_titles = [c['name'] for c in columns]
+    print(column_titles)
     list_of_sales_dictionaries = []
 
     for element in rows:
@@ -27,8 +28,8 @@ def get_sales_order_util():
             sales_dictionary[name] = element[i]
             i += 1
         list_of_sales_dictionaries.append(sales_dictionary)
-    print(list_of_sales_dictionaries)
 
     conn.close()
+    return {'data': list_of_sales_dictionaries}
 
-get_sales_order_util()
+# get_sales_order_util()
