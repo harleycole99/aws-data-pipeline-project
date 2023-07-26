@@ -29,5 +29,14 @@ def get_purchase_order_data():
     print(list_of_purchase_order_dictionaries)
 
     conn.close()
+
+    for purchase in list_of_purchase_order_dictionaries:
+        time1 = purchase["created_at"]
+        time2 = purchase["last_updated"]
+        new_date1 = time1.strftime("%d/%m/%Y, %X:%f")
+        new_date2 = time2.strftime("%d/%m/%Y, %X:%f")
+        purchase["created_at"] = new_date1
+        purchase["last_updated"] = new_date2
+
     return {'data': list_of_purchase_order_dictionaries}
 
