@@ -2,7 +2,7 @@ from src.get_payment_data import get_payment_data
 
 # tests for get_payment_data
 def test_should_return_a_dict():
-    result = get_staff_data()
+    result = get_payment_data()
     assert type(result) is dict
 
 def test_dictionary_should_have_all_required_keys():
