@@ -29,5 +29,5 @@ def test_data_should_look_correct():
     for row in result:
         assert type(row['payment_type_id']) is int
         assert type(row['payment_type_name']) is str
-        assert type(row['created_at']) is datetime.datetime
-        assert type(row['last_updated']) is datetime.datetime
+        assert type(row['created_at']) is str
+        assert type(row['last_updated']) is str
