@@ -47,6 +47,20 @@ def test_data_key_should_contain_list_of_valid_dict_rows():
         assert 'created_at' in row
         assert 'last_updated' in row
 
+
+def test_data_for_correct_type():
+    result = get_counterparty_data()['data']
+    for row in result:
+        assert type(row['counterparty_id']) is int 
+        assert type(row['counterparty_legal_name']) is str
+        assert type(row['legal_address_id']) is int
+        assert type(row['commercial_contact']) is str
+        assert type(row['delivery_contact']) is str
+        assert type(row['created_at']) is datetime.datetime
+        assert type(row['last_updated']) is datetime.datetime
+        
+    
+
 # @patch('src.get_counterparty_data.pg8000.native.Connection')
 # def test_data_should_be_in_the_correct_format(mock):
 #     mock.run.return_value = test_data
