@@ -1,17 +1,26 @@
-import pg8000.native
+import logging
+import boto3
 import os
-from dotenv import load_dotenv
+from boto3.exceptions import ClientError
+from get_counterparty_data import get_counterparty_data
+from pprint import pprint
 
-load_dotenv()
-
-
-user = os.getenv("PGUSER")
-host = os.getenv("PGURL")
-db = os.getenv("PGDATABASE")
-password = os.getenv("PGPASSWORD")
+counterparty_data = get_counterparty_data()
 
 
-conn = pg8000.native.Connection(user, host=host, database=db, port=5432, password=password)
+def upload_file_to_s3(file_name, bucket, key):
+
+    # Upload the file
+    s3_client = boto3.client('s3')
+    try:
+        response = s3_client.put_object(
+            file_name=file_name, bucket=bucket, key=key)
+    except ClientError as e:
+        logging.error(e)
+        return False
+    return True
 
 
-
+def ingestion_lambda():
+    upload_file_to_s3(counterparty_data,
+                      'ingestion-bucket-1158020804995033', 'counterparty_data')
