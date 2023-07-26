@@ -70,4 +70,5 @@ def get_counterparty_data():
         counterparty_data.append(counterparty_row)
 
     conn.close()
+    print({'data': counterparty_data})
     return {'data': counterparty_data}
