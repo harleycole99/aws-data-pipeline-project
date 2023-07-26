@@ -24,13 +24,13 @@ def test_data_key_should_contain_list_of_valid_dict_rows():
         assert 'created_at' in row
         assert 'last_updated' in row
 
+
 def test_data_for_correct_type():
     result = get_transaction_data()['data']
     for row in result:
-        assert type(row['transaction_id']) is int 
+        assert type(row['transaction_id']) is int
         assert type(row['transaction_type']) is str
         assert type(row['sales_order_id']) is int or type(None)
         assert type(row['purchase_order_id']) is int or type(None)
-        assert type(row['created_at']) is datetime.datetime
-        assert type(row['last_updated']) is datetime.datetime
-        
+        assert type(row['created_at']) is str
+        assert type(row['last_updated']) is str

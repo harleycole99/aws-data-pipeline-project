@@ -46,7 +46,11 @@ def get_transaction_data():
 
         transaction_data.append(transaction_row)
 
-
+    for element in transaction_data:
+        time1 = element['created_at']
+        element['created_at'] = time1.strftime("%d/%m/%Y, %X:%f")
+        time2 = element['last_updated']
+        element['last_updated'] = time2.strftime("%d/%m/%Y, %X:%f")
 
     conn.close()
     return {'data': transaction_data}
