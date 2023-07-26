@@ -37,6 +37,7 @@ def get_currency_util():
         new_date2 = time2.strftime('%d/%m/%Y, %X:%f')
         currency['created_at'] = new_date1
         currency['last_updated'] = new_date2
+
   
     return {'data': list_of_currency_dictionaries}
 

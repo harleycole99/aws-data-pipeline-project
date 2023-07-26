@@ -12,7 +12,6 @@ def get_sales_order_util():
     password = os.getenv("PGPASSWORD")
     port = os.getenv("PGPORT")
     conn = pg8000.native.Connection(user, host=host, database=db, port=port, password=password)
-    print(user)
     query = '''SELECT * FROM sales_order ORDER BY sales_order_id;'''
 
     rows = conn.run(query)
@@ -32,4 +31,4 @@ def get_sales_order_util():
 
     conn.close()
 
-    get_sales_order_util()
+get_sales_order_util()
