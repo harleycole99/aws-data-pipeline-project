@@ -3,26 +3,26 @@ from unittest.mock import patch
 import datetime
 
 test_data = [[1,
-  'Fahey and Sons',
-  15,
-  'Micheal Toy',
-  'Mrs. Lucy Runolfsdottir',
-  datetime.datetime(2022, 11, 3, 14, 20, 51, 563000),
-  datetime.datetime(2022, 11, 3, 14, 20, 51, 563000)],
- [2,
-  'Leannon, Predovic and Morar',
-  28,
-  'Melba Sanford',
-  'Jean Hane III',
-  datetime.datetime(2022, 11, 3, 14, 20, 51, 563000),
-  datetime.datetime(2022, 11, 3, 14, 20, 51, 563000)],
- [3,
-  'Armstrong Inc',
-  2,
-  'Jane Wiza',
-  'Myra Kovacek',
-  datetime.datetime(2022, 11, 3, 14, 20, 51, 563000),
-  datetime.datetime(2022, 11, 3, 14, 20, 51, 563000)]]
+              'Fahey and Sons',
+              15,
+              'Micheal Toy',
+              'Mrs. Lucy Runolfsdottir',
+              datetime.datetime(2022, 11, 3, 14, 20, 51, 563000),
+              datetime.datetime(2022, 11, 3, 14, 20, 51, 563000)],
+             [2,
+              'Leannon, Predovic and Morar',
+              28,
+              'Melba Sanford',
+              'Jean Hane III',
+              datetime.datetime(2022, 11, 3, 14, 20, 51, 563000),
+              datetime.datetime(2022, 11, 3, 14, 20, 51, 563000)],
+             [3,
+              'Armstrong Inc',
+              2,
+              'Jane Wiza',
+              'Myra Kovacek',
+              datetime.datetime(2022, 11, 3, 14, 20, 51, 563000),
+              datetime.datetime(2022, 11, 3, 14, 20, 51, 563000)]]
 
 
 # tests for get_counter_party data
@@ -51,15 +51,14 @@ def test_data_key_should_contain_list_of_valid_dict_rows():
 def test_data_for_correct_type():
     result = get_counterparty_data()['data']
     for row in result:
-        assert type(row['counterparty_id']) is int 
+        assert type(row['counterparty_id']) is int
         assert type(row['counterparty_legal_name']) is str
         assert type(row['legal_address_id']) is int
         assert type(row['commercial_contact']) is str
         assert type(row['delivery_contact']) is str
-        assert type(row['created_at']) is datetime.datetime
-        assert type(row['last_updated']) is datetime.datetime
-        
-    
+        assert type(row['created_at']) is str
+        assert type(row['last_updated']) is str
+
 
 # @patch('src.get_counterparty_data.pg8000.native.Connection')
 # def test_data_should_be_in_the_correct_format(mock):
@@ -85,4 +84,3 @@ def test_data_for_correct_type():
 #   'delivery_contact': 'Myra Kovacek',
 #   'last_updated': datetime.datetime(2022, 11, 3, 14, 20, 51, 563000),
 #   'legal_address_id': 2}]}
-
