@@ -35,16 +35,16 @@ def get_payment_type_data():
     columns = conn.columns
     column_titles = [c['name'] for c in columns]
 
-    department_data = []
+    payment_type_data = []
 
     for element in rows:
-        department_row = {}
+        payment_type_row = {}
         i = 0
         for name in column_titles:
-            department_row[name] = element[i]
+            payment_type_row[name] = element[i]
             i += 1
 
-        department_data.append(department_row)
+        payment_type_data.append(payment_type_row)
 
     conn.close()
-    return {'data': department_data}
+    return {'data': payment_type_data}
