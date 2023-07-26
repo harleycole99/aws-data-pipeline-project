@@ -25,3 +25,6 @@ def ingestion_lambda():
         logging.error(e)
         return False
     return True
+
+
+ingestion_lambda()
