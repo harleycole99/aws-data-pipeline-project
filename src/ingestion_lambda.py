@@ -5,23 +5,23 @@ from boto3.exceptions import ClientError
 from get_counterparty_data import get_counterparty_data
 from pprint import pprint
 
+
 counterparty_data = get_counterparty_data()
 
+# with open(FILE_LOCATION, "rb") as data:
+#     s3.upload_fileobj(data, BUCKET_NAME, FILE_NAME)
 
-def upload_file_to_s3(file_name, bucket, key):
-    # Upload the file
+
+def ingestion_lambda():
     s3_client = boto3.client("s3")
     try:
-        response = s3_client.put_object(file_name=file_name, bucket=bucket, key=key)
+        with open("${path.module}/../src/test.txt", "rb") as data:
+            s3_client.put_object(
+                file_name=data,
+                bucket="s3://ingestion-bucket-1158020804995033",
+                key="test",
+            )
     except ClientError as e:
         logging.error(e)
         return False
     return True
-
-
-def ingestion_lambda():
-    upload_file_to_s3(
-        "${path.module}/../src/test.txt",
-        "ingestion-bucket-1158020804995033",
-        "counterparty_data9878",
-    )
