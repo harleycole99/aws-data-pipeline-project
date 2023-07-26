@@ -18,7 +18,7 @@ def ingestion_lambda():
         with open("${path.module}/../src/test.txt", "rb") as data:
             s3_client.put_object(
                 file_name=data,
-                bucket="s3://ingestion-bucket-1158020804995033",
+                bucket="ingestion-bucket-1158020804995033",
                 key="test",
             )
     except ClientError as e:
