@@ -9,12 +9,10 @@ counterparty_data = get_counterparty_data()
 
 
 def upload_file_to_s3(file_name, bucket, key):
-
     # Upload the file
-    s3_client = boto3.client('s3')
+    s3_client = boto3.client("s3")
     try:
-        response = s3_client.put_object(
-            file_name=file_name, bucket=bucket, key=key)
+        response = s3_client.put_object(file_name=file_name, bucket=bucket, key=key)
     except ClientError as e:
         logging.error(e)
         return False
@@ -22,5 +20,6 @@ def upload_file_to_s3(file_name, bucket, key):
 
 
 def ingestion_lambda():
-    upload_file_to_s3(counterparty_data,
-                      'ingestion-bucket-1158020804995033', 'counterparty_data')
+    upload_file_to_s3(
+        counterparty_data, "ingestion-bucket-1158020804995033", "counterparty_data"
+    )
