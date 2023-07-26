@@ -21,5 +21,7 @@ def upload_file_to_s3(file_name, bucket, key):
 
 def ingestion_lambda():
     upload_file_to_s3(
-        counterparty_data, "ingestion-bucket-1158020804995033", "counterparty_data"
+        "${path.module}/../src/test.txt",
+        "ingestion-bucket-1158020804995033",
+        "counterparty_data9878",
     )
