@@ -2,6 +2,7 @@ import pg8000.native
 import os
 import json
 from dotenv import load_dotenv
+from pprint import pprint
 
 def get_sales_order_util():
     load_dotenv()
@@ -12,13 +13,12 @@ def get_sales_order_util():
     password = os.getenv("PGPASSWORD")
     port = os.getenv("PGPORT")
     conn = pg8000.native.Connection(user, host=host, database=db, port=port, password=password)
-    print(user)
     query = '''SELECT * FROM sales_order ORDER BY sales_order_id;'''
 
     rows = conn.run(query)
-    print(rows)
     columns = conn.columns
     column_titles = [c['name'] for c in columns]
+    print(column_titles)
     list_of_sales_dictionaries = []
 
     for element in rows:
@@ -28,8 +28,17 @@ def get_sales_order_util():
             sales_dictionary[name] = element[i]
             i += 1
         list_of_sales_dictionaries.append(sales_dictionary)
-    print(list_of_sales_dictionaries)
 
     conn.close()
 
-    get_sales_order_util()
+    for sales in list_of_sales_dictionaries:
+        time1 = sales["created_at"]
+        time2 = sales["last_updated"]
+        new_date1 = time1.strftime("%d/%m/%Y, %X:%f")
+        new_date2 = time2.strftime("%d/%m/%Y, %X:%f")
+        sales["created_at"] = new_date1
+        sales["last_updated"] = new_date2
+
+    return {'data': list_of_sales_dictionaries}
+
+# get_sales_order_util()
