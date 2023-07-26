@@ -69,6 +69,12 @@ def get_counterparty_data():
 
         counterparty_data.append(counterparty_row)
 
+    for element in counterparty_data:
+        time1 = element['created_at']
+        element['created_at'] = time1.strftime("%d/%m/%Y, %X:%f")
+        time2 = element['last_updated']
+        element['last_updated'] = time2.strftime("%d/%m/%Y, %X:%f")
+
     conn.close()
     print({'data': counterparty_data})
     return {'data': counterparty_data}
