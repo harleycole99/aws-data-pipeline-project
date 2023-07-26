@@ -27,3 +27,14 @@ def test_dictionary_should_be_ordered_by_sales_order_id():
             checker = 'Incorrect Order'
             break
     assert expected == checker
+
+def test_created_at_and_last_updated_should_be_strings():
+    expected = 'yes'
+    function = get_sales_order_util()
+    for value in function['data']:
+        if type(value['created_at']) == str and type(value['last_updated']) == str:
+            are_dates_strings = 'yes'
+        else:
+            are_dates_strings = 'no'
+            break
+    assert expected == are_dates_strings

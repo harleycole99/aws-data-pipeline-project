@@ -30,6 +30,15 @@ def get_sales_order_util():
         list_of_sales_dictionaries.append(sales_dictionary)
 
     conn.close()
+
+    for sales in list_of_sales_dictionaries:
+        time1 = sales["created_at"]
+        time2 = sales["last_updated"]
+        new_date1 = time1.strftime("%d/%m/%Y, %X:%f")
+        new_date2 = time2.strftime("%d/%m/%Y, %X:%f")
+        sales["created_at"] = new_date1
+        sales["last_updated"] = new_date2
+
     return {'data': list_of_sales_dictionaries}
 
 # get_sales_order_util()
