@@ -24,7 +24,7 @@ def get_staff_data():
         staff_dictionary = {}
         i = 0
         for name in column_titles:
-            sales_dictionary[name] = element[i]
+            staff_dictionary[name] = element[i]
             i += 1
         list_of_staff_dictionaries.append(staff_dictionary)
     print(list_of_staff_dictionaries)
