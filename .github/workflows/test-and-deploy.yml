@@ -3,7 +3,7 @@ name: Test and Deploy
 on:
   push:
     branches:
-      - terraform
+      - main
 
 jobs:
   #   run-checks:
