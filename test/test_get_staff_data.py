@@ -1,6 +1,6 @@
 from src.get_staff_data import get_staff_data
 
-# tests for get_counter_party data
+# tests for get_staff_data
 def test_should_return_a_dict():
     result = get_staff_data()
     assert type(result) is dict
