@@ -46,5 +46,7 @@ def get_transaction_data():
 
         transaction_data.append(transaction_row)
 
+
+
     conn.close()
     return {'data': transaction_data}
