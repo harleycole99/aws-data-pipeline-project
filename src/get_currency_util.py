@@ -35,16 +35,6 @@ def get_currency_util():
     conn.close()
 
     for currency in list_of_currency_dictionaries:
-<<<<<<< HEAD
-        time1 = currency["created_at"]
-        time2 = currency["last_updated"]
-        new_date1 = time1.strftime("%d/%m/%Y, %X:%f")
-        new_date2 = time2.strftime("%d/%m/%Y, %X:%f")
-        currency["created_at"] = new_date1
-        currency["last_updated"] = new_date2
-
-    return {"data": list_of_currency_dictionaries}
-=======
         time1 = currency['created_at']
         time2 = currency['last_updated']
         new_date1 = time1.strftime('%d/%m/%Y, %X:%f')
@@ -54,7 +44,6 @@ def get_currency_util():
 
   
     return {'data': list_of_currency_dictionaries}
->>>>>>> 67274be0886bb5e6a4c80181a62f9f52f8bcfe10
 
 
 get_currency_util()
