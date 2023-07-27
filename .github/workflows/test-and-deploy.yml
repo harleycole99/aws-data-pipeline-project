@@ -3,7 +3,7 @@ name: Test and Deploy
 on:
   push:
     branches:
-      - ingestion
+      - main
 
 jobs:
   #   run-checks:
