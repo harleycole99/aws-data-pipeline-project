@@ -7,7 +7,7 @@ data "archive_file" "lambda" {
 resource "aws_lambda_function" "ingestion_lambda" {
   function_name = var.ingestion_lambda
   role = aws_iam_role.ingestion_lambda_role.arn
-  handler       = "ingestion_lambda"
+  handler       = "ingestion_lambda.ingestion_lambda"
   runtime       = "python3.8"
   filename      = data.archive_file.lambda.output_path
   # is the below ok security 
@@ -23,3 +23,4 @@ resource "aws_lambda_function" "ingestion_lambda" {
 }
 
 
+#test
