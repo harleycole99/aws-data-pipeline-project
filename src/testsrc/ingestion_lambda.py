@@ -1,13 +1,14 @@
-import logging
+# import logging
 import boto3
-import os
+
+# import os
 
 # from boto3.exceptions import ClientError
-from get_counterparty_data import get_counterparty_data
-from pprint import pprint
+# from get_counterparty_data import get_counterparty_data
+# from pprint import pprint
 
 
-counterparty_data = get_counterparty_data()
+# counterparty_data = get_counterparty_data()
 
 # with open(FILE_LOCATION, "rb") as data:
 #     s3.upload_fileobj(data, BUCKET_NAME, FILE_NAME)
