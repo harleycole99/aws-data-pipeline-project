@@ -1,7 +1,8 @@
 import logging
 import boto3
 import os
-from boto3.exceptions import ClientError
+
+# from boto3.exceptions import ClientError
 from get_counterparty_data import get_counterparty_data
 from pprint import pprint
 

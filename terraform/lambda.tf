@@ -1,7 +1,7 @@
 
 data "archive_file" "lambda" {
   type        = "zip"
-  source_dir = "${path.module}/../src"
+  source_file = "${path.module}/../src/ingestion_lambda.py"
   output_path = "${path.module}/../src/lambda.zip"
 }
 resource "aws_lambda_function" "ingestion_lambda" {
@@ -23,3 +23,4 @@ resource "aws_lambda_function" "ingestion_lambda" {
 }
 
 
+#test
