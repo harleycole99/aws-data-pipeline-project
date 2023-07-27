@@ -20,6 +20,3 @@ def ingestion_lambda():
             Key="test",
             Body=data,
         )
-
-
-# test
