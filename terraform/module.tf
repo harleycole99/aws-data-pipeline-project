@@ -6,7 +6,7 @@ module "lambda_function" {
   handler       = "ingestion_lambda.ingestion_lambda"
   runtime       = "python3.8"
 
-  source_path = source_path = [
+  source_path = [
     "${path.module}/../src",
     {
       pip_requirements = "requirements.txt"
