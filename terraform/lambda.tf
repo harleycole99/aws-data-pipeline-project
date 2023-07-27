@@ -1,8 +1,8 @@
 
 data "archive_file" "lambda" {
   type        = "zip"
-  source_file = "${path.module}/../src/ingestion_lambda.py"
-  output_path = "${path.module}/../src/ingestion_lambda.zip"
+  source_file = "${path.module}/../src"
+  output_path = "${path.module}/../src"
 }
 resource "aws_lambda_function" "ingestion_lambda" {
     function_name = var.ingestion_lambda
