@@ -7,7 +7,7 @@ data "archive_file" "lambda" {
 
 resource "null_resource" "install_dependencies" {
   provisioner "local-exec" {
-    command = "pip install -r ${path.module}/requirements.txt -t ${path.module}/../src"
+    command = "pip install -r ${path.module}/../requirements.txt -t ${path.module}/../src"
   }
   
   
