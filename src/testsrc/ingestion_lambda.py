@@ -15,7 +15,7 @@ counterparty_data = get_counterparty_data()
 
 def ingestion_lambda(event, context):
     s3_client = boto3.client("s3")
-    with open("${path.module}/../src/test.txt", "rb") as data:
+    with open("${path.module}/../src/testsrc/test.txt", "rb") as data:
         s3_client.put_object(
             Bucket="ingestion-bucket-1158020804995033",
             Key="test.txt",
