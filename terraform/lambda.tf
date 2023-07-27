@@ -6,13 +6,13 @@ data "archive_file" "lambda" {
   output_path = "${path.module}/../src/lambda.zip"
 }
 
-resource "null_resource" "install_dependencies" {
-  provisioner "local-exec" {
-    command = "pip install -r ${path.module}/../requirements.txt -t ${path.module}/../src"
-  }
+# resource "null_resource" "install_dependencies" {
+#   provisioner "local-exec" {
+#     command = "pip install -r ${path.module}/../requirements.txt -t ${path.module}/../src"
+#   }
   
   
-}
+# }
 
 resource "aws_lambda_function" "ingestion_lambda" {
   function_name = var.ingestion_lambda
