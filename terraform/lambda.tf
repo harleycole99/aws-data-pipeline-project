@@ -20,15 +20,15 @@ resource "aws_lambda_function" "ingestion_lambda" {
   runtime       = "python3.8"
   filename      = data.archive_file.lambda.output_path
   # is the below ok security 
-  environment {
-    variables = {
-      PGURL= "nc-data-eng-totesys-production.chpsczt8h1nu.eu-west-2.rds.amazonaws.com",
-      PGPORT= "5432"
-      PGDATABASE= "totesys"
-      PGUSER= "project_user_4"
-      PGPASSWORD="0PVAiwEciod5Iq5XGmBsUmPv"
-    }
-  }
+  # environment {
+  #   variables = {
+  #     PGURL= "nc-data-eng-totesys-production.chpsczt8h1nu.eu-west-2.rds.amazonaws.com",
+  #     PGPORT= "5432"
+  #     PGDATABASE= "totesys"
+  #     PGUSER= "project_user_4"
+  #     PGPASSWORD="0PVAiwEciod5Iq5XGmBsUmPv"
+  #   }
+  # }
 }
 
 
