@@ -1,13 +1,7 @@
 
 data "archive_file" "lambda" {
   type        = "zip"
-  source_path = [
-    "${path.module}/../src",
-    {
-      pip_requirements = "requirements.txt"
-    }
-  ]
-
+  source_dir = "${path.module}/../src"
   output_path = "${path.module}/../src/lambda.zip"
 }
 resource "aws_lambda_function" "ingestion_lambda" {
