@@ -25,7 +25,7 @@ resource "aws_iam_role" "ingestion_lambda_role" {
 # Ingestion lambda s3 policy document
 data "aws_iam_policy_document" "s3_ingestion_document" {
   statement {
-    effect: "Allow",
+    effect = "Allow",
     actions = ["s3:PutObject"]
 
     resources = [
