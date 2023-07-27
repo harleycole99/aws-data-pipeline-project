@@ -12,7 +12,7 @@ counterparty_data = get_counterparty_data()
 #     s3.upload_fileobj(data, BUCKET_NAME, FILE_NAME)
 
 
-def ingestion_lambda():
+def ingestion_lambda(event, context):
     s3_client = boto3.client("s3")
     with open("${path.module}/../src/test.txt", "rb") as data:
         s3_client.put_object(
