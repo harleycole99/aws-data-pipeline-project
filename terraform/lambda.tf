@@ -4,6 +4,15 @@ data "archive_file" "lambda" {
   source_dir = "${path.module}/../src"
   output_path = "${path.module}/../src/lambda.zip"
 }
+
+resource "null_resource" "install_dependencies" {
+  provisioner "local-exec" {
+    command = "pip install -r ${var.lambda_root}/requirements.txt -t ${var.lambda_root}/"
+  }
+  
+  
+}
+
 resource "aws_lambda_function" "ingestion_lambda" {
   function_name = var.ingestion_lambda
   role = aws_iam_role.ingestion_lambda_role.arn
