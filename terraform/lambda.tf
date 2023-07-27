@@ -23,4 +23,3 @@ resource "aws_lambda_function" "ingestion_lambda" {
 }
 
 
-#test
