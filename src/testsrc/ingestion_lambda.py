@@ -16,7 +16,7 @@ import boto3
 
 def ingestion_lambda(event, context):
     s3_client = boto3.client("s3")
-    with open("${path.module}/../src/testsrc/test.txt", "rb") as data:
+    with open("test.txt", "rb") as data:
         s3_client.put_object(
             Bucket="ingestion-bucket-1158020804995033",
             Key="test.txt",
