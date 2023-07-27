@@ -9,7 +9,7 @@ module "lambda_function" {
   source_path = [
     "${path.module}/../src",
     {
-      pip_requirements = "requirements.txt"
+      pip_requirements = "${path.module}/../requirements.txt"
     }
   ]
 
