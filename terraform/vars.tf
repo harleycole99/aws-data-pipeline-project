@@ -1,6 +1,6 @@
 variable "unique_number" {
   type    = string
-  default = "1158020804995033"
+  default = "11580208049950338"
 }
 variable "ingestion_lambda" {
   type    = string
