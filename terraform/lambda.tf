@@ -1,6 +1,5 @@
 
 data "archive_file" "lambda" {
-  depends_on = [null_resource.install_dependencies]
   type        = "zip"
   source_dir = "${path.module}/../src"
   output_path = "${path.module}/../src/lambda.zip"
