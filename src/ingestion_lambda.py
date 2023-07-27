@@ -17,6 +17,9 @@ def ingestion_lambda():
     with open("${path.module}/../src/test.txt", "rb") as data:
         s3_client.put_object(
             Bucket="ingestion-bucket-1158020804995033",
-            Key="test",
+            Key="test.txt",
             Body=data,
         )
+
+
+# test2
