@@ -1,7 +1,7 @@
 
 data "archive_file" "lambda" {
   type        = "zip"
-  source_file = "${path.module}/../src"
+  source_dir = "${path.module}/../src"
   output_path = "${path.module}/../src"
 }
 resource "aws_lambda_function" "ingestion_lambda" {
