@@ -1,33 +1,50 @@
 
 # Ingestion Lambda Role
-resource "aws_iam_role" "ingestion_lambda_role" { 
-  name        = "role-${var.ingestion_lambda}-${var.unique_number}"
-  assume_role_policy = <<EOF
-    {
-        "Version": "2012-10-17",
-        "Statement": [
-            {
-                "Effect": "Allow",
-                "Action": [
-                    "sts:AssumeRole"
-                ],
-                "Principal": {
-                    "Service": [
-                        "lambda.amazonaws.com"
-                    ]
-                }
-            }
-        ]
+data "aws_iam_policy_document" "assume_role" {
+  statement {
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["lambda.amazonaws.com"]
     }
-    EOF
+
+    actions = ["sts:AssumeRole"]
+  }
 }
+
+resource "aws_iam_role" "iam_for_lambda" {
+  name "role-${var.ingestion_lambda}-${var.unique_number}"
+  assume_role_policy = data.aws_iam_policy_document.assume_role.json
+}
+
+# resource "aws_iam_role" "ingestion_lambda_role" { 
+#   name        = "role-${var.ingestion_lambda}-${var.unique_number}"
+#   assume_role_policy = <<EOF
+#     {
+#         "Version": "2012-10-17",
+#         "Statement": [
+#             {
+#                 "Effect": "Allow",
+#                 "Action": [
+#                     "sts:AssumeRole"
+#                 ],
+#                 "Principal": {
+#                     "Service": [
+#                         "lambda.amazonaws.com"
+#                     ]
+#                 }
+#             }
+#         ]
+#     }
+#     EOF
+# }
 
 # Ingestion lambda s3 policy document
 data "aws_iam_policy_document" "s3_ingestion_document" {
   statement {
     effect = "Allow"
     actions = ["s3:PutObject"]
-
     resources = [
       "${aws_s3_bucket.ingestion_bucket.arn}/*",
     ]
